@@ -1,4 +1,4 @@
-const CACHE = 'play-learn-pages-2';
+const CACHE = 'play-learn-pages-3';
 const ASSETS = [
     "./",
     "./index.html",
