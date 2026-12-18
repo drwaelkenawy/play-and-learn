@@ -1,10 +1,19 @@
-const CACHE = 'play-learn-pages-3';
+const CACHE = 'play-learn-pages-4';
 const ASSETS = [
     "./",
     "./index.html",
     "./manifest.webmanifest",
     "./icon-512.png",
-    "./icon-maskable-512.png"
+    "./icon-maskable-512.png",
+    "./clips-01.js",
+    "./clips-02.js",
+    "./clips-03.js",
+    "./clips-04.js",
+    "./clips-05.js",
+    "./clips-06.js",
+    "./clips-07.js",
+    "./clips-08.js",
+    "./clips-09.js"
 ];
 
 self.addEventListener('install', (event) => {
