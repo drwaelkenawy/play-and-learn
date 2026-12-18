@@ -1,0 +1,27 @@
+{
+    "name": "العب واتعلم — حروف وأرقام",
+    "short_name": "العب واتعلم",
+    "description": "لعبة تعليمية للحروف والأرقام والكلمات والجمل، بالعربي والإنجليزي، من ٣ إلى ٧ سنين.",
+    "lang": "ar",
+    "dir": "rtl",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#fdfcfb",
+    "theme_color": "#fdfcfb",
+    "icons": [
+        {
+            "src": "./icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
