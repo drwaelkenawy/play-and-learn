@@ -290,7 +290,9 @@
     '.act-card .s{display:block;font-size:12.5px;color:rgb(77 53 51 / .7);line-height:1.3;margin-top:2px}',
     '.act-card .chev{flex:none;color:rgb(77 53 51 / .5);font-size:22px;line-height:1}',
     '.act-ghead{display:flex;align-items:center;gap:8px;margin:0 0 10px}',
-    '.act-back{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgb(77 53 51 / .1);background:#fff;font-size:14px;font-weight:600;cursor:pointer}',
+    '.act-back{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 20px 0 18px;border-radius:999px;border:2px solid rgb(77 53 51 / .5);background:#fff;font-size:16.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgb(77 53 51 / .1)}',
+    '.act-back svg{width:18px;height:18px;flex:none}',
+    '#act-root[dir="ltr"] .act-back svg{transform:scaleX(-1)}',
     '.act-prompt{font-size:22px;font-weight:700;line-height:1.3;margin:0 0 12px;text-align:center}',
     '.act-prompt small{display:block;font-size:13px;font-weight:500;color:rgb(77 53 51 / .7);margin-top:3px}',
     '.act-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
@@ -333,6 +335,8 @@
     '.act-toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}',
     '.act-spark{position:fixed;pointer-events:none;font-size:26px;z-index:9999;animation:act-rise 1s ease-out forwards}',
     '@keyframes act-rise{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-90px) scale(1.25);opacity:0}}',
+    '.game-back{min-height:54px;padding:0 20px 0 16px;gap:8px;font-size:16.5px;font-weight:700;border:2px solid rgb(77 53 51 / .5);box-shadow:0 2px 6px rgb(77 53 51 / .1)}',
+    '.game-back .game-chev{width:18px;height:18px}',
     '#act-entry{width:100%;font-family:inherit;direction:inherit;background:#fff;border:1px solid rgb(77 53 51 / .1);',
     'box-shadow:0 1px 2px rgb(77 53 51 / .05);border-radius:16px;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;text-align:start}',
     '#act-entry:active{transform:scale(.985)}',
@@ -362,6 +366,7 @@
   function iconSVG(name) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
+  var CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   var BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.4 5.4 5.9.5-4.5 3.9 1.3 5.8-5.1-3-5.1 3 1.3-5.8L3.7 10.1l5.9-.5z"/></svg>';
 
   var ROOT = null, VIEW = null;
@@ -452,7 +457,9 @@
   }
   function headWithBack() {
     return el('div', { class: 'act-ghead' }, [
-      el('button', { class: 'act-back', onclick: function () { sfx.tap(); go('home'); } }, ['‹ ' + T().back]),
+      el('button', { class: 'act-back', onclick: function () { sfx.tap(); go('home'); } }, [
+        el('span', { html: CHEV_SVG }), el('span', { text: T().back })
+      ]),
       el('div', { style: 'flex:1' }),
       el('button', { class: 'act-icobtn', 'aria-label': 'replay', onclick: function () { if (LAST) say(LAST); } }, ['🔊']),
       el('button', { class: 'act-icobtn', 'aria-label': 'close', onclick: close }, ['✕'])
