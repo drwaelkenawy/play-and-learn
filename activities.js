@@ -13,6 +13,7 @@
       if (v === null || v === undefined) continue;
       if (k === 'class') n.className = v;
       else if (k === 'text') n.textContent = v;
+      else if (k === 'html') n.innerHTML = v;
       else if (k === 'style') n.setAttribute('style', v);
       else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v);
@@ -282,7 +283,8 @@
     '.act-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgb(77 53 51 / .1);',
     'background:#fff;box-shadow:0 1px 2px rgb(77 53 51 / .05);cursor:pointer;text-align:start}',
     '.act-card:active{transform:scale(.985)}',
-    '.act-card .ico{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:25px;line-height:1}',
+    '.act-card .ico{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;line-height:1;color:#4d3533}',
+    '.act-card .ico svg{width:27px;height:27px;display:block}',
     '.act-card .txt{flex:1;min-width:0}',
     '.act-card .t{display:block;font-size:17px;font-weight:700;line-height:1.25}',
     '.act-card .s{display:block;font-size:12.5px;color:rgb(77 53 51 / .7);line-height:1.3;margin-top:2px}',
@@ -302,7 +304,8 @@
     '.act-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}',
     '.act-mcard{aspect-ratio:1/1;border-radius:12px;border:1px solid rgb(77 53 51 / .1);background:#f6f2ef;display:grid;place-items:center;',
     'font-size:26px;cursor:pointer;transition:transform .15s,background .15s;user-select:none;-webkit-user-select:none}',
-    '.act-mcard .bk{font-size:19px;opacity:.4}',
+    '.act-mcard .bk{display:block;width:22px;height:22px;opacity:.35;color:#4d3533}',
+    '.act-mcard .bk svg{width:22px;height:22px;display:block}',
     '.act-mcard.is-up{background:#fff;box-shadow:0 1px 2px rgb(77 53 51 / .05)}',
     '.act-mcard.is-done{background:rgb(115 168 154 / .18);border-color:#73a89a}',
     '.act-mcard:active{transform:scale(.95)}',
@@ -333,7 +336,8 @@
     '#act-entry{width:100%;font-family:inherit;direction:inherit;background:#fff;border:1px solid rgb(77 53 51 / .1);',
     'box-shadow:0 1px 2px rgb(77 53 51 / .05);border-radius:16px;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;text-align:start}',
     '#act-entry:active{transform:scale(.985)}',
-    '#act-entry .ico{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:25px;line-height:1;background:rgb(192 225 220 / .75)}',
+    '#act-entry .ico{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;line-height:1;background:rgb(192 225 220 / .75);color:#4d3533}',
+    '#act-entry .ico svg{width:27px;height:27px;display:block}',
     '#act-entry .txt{flex:1;min-width:0}',
     '#act-entry .t{display:block;font-size:17px;font-weight:700;line-height:1.25;color:#4d3533}',
     '#act-entry .s{display:block;font-size:12.5px;color:rgb(77 53 51 / .7);line-height:1.3;margin-top:2px}',
@@ -346,6 +350,19 @@
     '#act-pill:active{transform:translateX(-50%) scale(.96)}',
     '@media (min-width:520px){.act-grid{grid-template-columns:1fr 1fr}}'
   ].join('');
+
+  var ICONS = {
+    color: '<path d="M12 3.6c-4.7 0-8.5 3.1-8.5 6.9 0 4 3.4 7.2 7.6 7.2 1.3 0 2-.8 2-1.8 0-1-.7-1.5-.7-2.4 0-.9.7-1.6 1.7-1.6h1.2c2.1 0 3.7-1.6 3.7-3.6 0-2.7-3.1-4.7-7-4.7z"/><circle cx="8.3" cy="9.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.7" cy="9.2" r="1.4" fill="currentColor" stroke="none"/>',
+    memory: '<rect x="4" y="6.5" width="10" height="13" rx="2.2"/><rect x="10" y="4.5" width="10" height="13" rx="2.2"/>',
+    count: '<circle cx="8" cy="9" r="1.7" fill="currentColor" stroke="none"/><circle cx="16" cy="9" r="1.7" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.7" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.7" fill="currentColor" stroke="none"/>',
+    shapes: '<path d="M7.5 4.5l4.6 8.4H2.9z"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.6"/>',
+    missing: '<path d="M4.2 19.8l3.6-.9L18.4 8.3l-2.7-2.7L5.1 16.2z"/><path d="M15.7 5.6l2.7 2.7"/>',
+    dots: '<path d="M12 3.4l2.5 5.6 6.1.6-4.6 4 1.3 6-5.3-3.1-5.3 3.1 1.3-6-4.6-4 6.1-.6z"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>'
+  };
+  function iconSVG(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+  var BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.4 5.4 5.9.5-4.5 3.9 1.3 5.8-5.1-3-5.1 3 1.3-5.8L3.7 10.1l5.9-.5z"/></svg>';
 
   var ROOT = null, VIEW = null;
 
@@ -449,7 +466,7 @@
       var g = c.games[k];
       list.appendChild(el('li', {}, [
         el('button', { class: 'act-card', onclick: function () { sfx.tap(); go(k); } }, [
-          el('span', { class: 'ico', style: 'background:' + g.c, text: g.e }),
+          el('span', { class: 'ico', style: 'background:' + g.c, html: iconSVG(k) }),
           el('span', { class: 'txt' }, [el('span', { class: 't', text: g.t }), el('span', { class: 's', text: g.s })]),
           el('span', { class: 'chev', text: '‹' })
         ])
@@ -512,7 +529,7 @@
     say(c.prompts.memory);
 
     deck.forEach(function (item, i) {
-      var card = el('button', { class: 'act-mcard', 'data-i': i, 'data-e': item }, [el('span', { class: 'bk', text: '✨' })]);
+      var card = el('button', { class: 'act-mcard', 'data-i': i, 'data-e': item }, [el('span', { class: 'bk', html: BACK_SVG })]);
       card.addEventListener('click', function () {
         if (lock || card.classList.contains('is-up') || card.classList.contains('is-done')) return;
         sfx.tap();
@@ -531,7 +548,7 @@
               done++;
               if (done === pairs.length) {
                 setTimeout(function () {
-                  sfx.win(); toast(c.foundAll);
+                  sfx.win();
                   say(S.lang === 'ar' ? 'أنهيت اللعبة!' : 'You finished the game!');
                   prompt.textContent = c.foundAll;
                   VIEW.appendChild(el('div', { style: 'margin-top:14px;display:flex;justify-content:center' }, [
@@ -545,8 +562,8 @@
             sfx.no();
             setTimeout(function () {
               a.card.classList.remove('is-up'); b.card.classList.remove('is-up');
-              a.card.innerHTML = ''; a.card.appendChild(el('span', { class: 'bk', text: '✨' }));
-              b.card.innerHTML = ''; b.card.appendChild(el('span', { class: 'bk', text: '✨' }));
+              a.card.innerHTML = ''; a.card.appendChild(el('span', { class: 'bk', html: BACK_SVG }));
+              b.card.innerHTML = ''; b.card.appendChild(el('span', { class: 'bk', html: BACK_SVG }));
               up = []; lock = false;
             }, 780);
           }
@@ -870,17 +887,17 @@
 
     var tools = el('div', { class: 'act-tools' });
     function toolBtn(key, label, icon, fn) {
-      var b = el('button', { class: 'act-tool', 'data-tool': key }, [icon + ' ' + label]);
+      var b = el('button', { class: 'act-tool', 'data-tool': key }, [icon ? icon + ' ' + label : label]);
       b.addEventListener('click', function () { sfx.tap(); if (fn) fn(); else setTool(key); });
       tools.appendChild(b);
       return b;
     }
-    toolBtn('fill', c.color, '🪣');
-    toolBtn('brush', c.brush, '🖌️');
-    toolBtn('erase', c.erase, '🧽');
-    toolBtn('undo', c.undo, '↩️', function () { undo(); });
-    toolBtn('clear', c.clear, '🗑️', function () { reset(); });
-    toolBtn('save', c.save, '💾', function () { save(); });
+    toolBtn('fill', c.color, '');
+    toolBtn('brush', c.brush, '');
+    toolBtn('erase', c.erase, '');
+    toolBtn('undo', c.undo, '', function () { undo(); });
+    toolBtn('clear', c.clear, '', function () { reset(); });
+    toolBtn('save', c.save, '', function () { save(); });
     VIEW.appendChild(tools);
 
     var canvas = el('canvas');
@@ -1077,7 +1094,6 @@
         if (next === pts.length) {
           finished = true;
           draw(); sfx.win(); sparkle(); addStar();
-          toast(c.done);
           say(S.lang === 'ar' ? 'وصلت كل النقاط، شوف الشكل!' : 'All dots connected!');
           prompt.textContent = c.done;
           VIEW.appendChild(el('div', { style: 'margin-top:12px;display:flex;justify-content:center' }, [
@@ -1105,7 +1121,7 @@
   function buildEntry() {
     var c = T();
     return el('button', { id: 'act-entry', onclick: function () { sfx.tap(); open(); } }, [
-      el('span', { class: 'ico', text: '🎨' }),
+      el('span', { class: 'ico', html: iconSVG('color') }),
       el('span', { class: 'txt' }, [
         el('span', { class: 't', text: c.entryT }),
         el('span', { class: 's', text: c.entryS })
