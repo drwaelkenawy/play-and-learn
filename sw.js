@@ -1,7 +1,8 @@
-const CACHE = 'play-learn-pages-4';
+const CACHE = 'play-learn-pages-5';
 const ASSETS = [
     "./",
     "./index.html",
+    "./activities.js",
     "./manifest.webmanifest",
     "./icon-512.png",
     "./icon-maskable-512.png",
